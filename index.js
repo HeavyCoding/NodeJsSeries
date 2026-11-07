@@ -1,30 +1,31 @@
 const express = require('express')
 const mongoose = require('mongoose')
 const path = require('path')
-const session = require('express-session')
-const MongoStore = require('connect-mongo').default
+//const session = require('express-session')
+const cookieParser = require('cookie-parser')
+//const MongoStore = require('connect-mongo').default
 const router =  require('./Routes/routes')
 
 require("dotenv").config();
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({extended:true}))
-
-app.use(session({
-    name:"authID",
-    secret:process.env.SECRET_SESSION_KEY,
-    resave:false,
-    saveUninitialized:false,
-    store: MongoStore.create({
-        mongoUrl: process.env.DB_URL,
-        collectionName: 'sessions',
-        ttl: 60 * 60 * 24
-    })
-    // cookie:{
-    //     maxAge:1000 * 60 * 60 * 24,
-    //     httpOnly:false
-    // },
-}))
+app.use(cookieParser())
+// app.use(session({
+//     name:"authID",
+//     secret:process.env.SECRET_SESSION_KEY,
+//     resave:false,
+//     saveUninitialized:false,
+//     store: MongoStore.create({
+//         mongoUrl: process.env.DB_URL,
+//         collectionName: 'sessions',
+//         ttl: 60 * 60 * 24
+//     })
+//     // cookie:{
+//     //     maxAge:1000 * 60 * 60 * 24,
+//     //     httpOnly:false
+//     // },
+// }))
 
 app.use(router);
 

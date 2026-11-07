@@ -1,4 +1,5 @@
 const bcrypt = require('bcryptjs')
+const jwt = require('jsonwebtoken')
 const employeeModel = require('../Models/employee.model')
 
 const { name } = require('ejs')
@@ -44,7 +45,18 @@ exports.loginAuthUser = async(req,res)=>{
               return res.status(401,res.send("Invalid email or password"))
         }
 
-        req.session.userID = user._id;
+       // req.session.userID = user._id;
+        const token = jwt.sign(
+            {userID: user._id},
+            process.env.JWT_SECRECT_KEY,
+            {expiresIn:'15m'} //1 day
+        )
+        console.log(token)
+        res.cookie('authToken',token,{
+             maxAge:1000 * 60 *15,
+             httpOnly:false
+        })
+
         res.redirect('/dashboard')
     }catch(error){
            res.status(400).json({
@@ -56,12 +68,13 @@ exports.loginAuthUser = async(req,res)=>{
 
 
 exports.logout = (req,res)=>{
-    req.session.destroy((error)=>{
-        if(error){
-            return res.status(500).send('Logout failed')
-        }
+     res.clearCookie('authToken')
+     return res.redirect('/login')
+    // req.session.destroy((error)=>{
+    //     if(error){
+    //         return res.status(500).send('Logout failed')
+    //     }
 
-        res.clearCookie('authID')
-        return res.redirect('/login')
-    })
+       
+    // })
 }

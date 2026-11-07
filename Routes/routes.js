@@ -1,12 +1,12 @@
 const express = require('express')
 
 const {employeeFetch,employeeCreate,employeeUpdate,employeeDelete} = require('../App/Controllers/EmployeeController')
-const {isAuth} = require('../middlware/auth')
+const {isAuth,isLogin} = require('../middlware/auth')
 const {registerForm,registerUser,loginForm,loginAuthUser,logout} = require('../App/Controllers/AuthController')
 let router = express.Router();
   
  router.get('/',registerForm)
- router.get('/login',loginForm)
+ router.get('/login',isLogin,loginForm)
  router.post('/register',registerUser)
  router.post('/login-auth',loginAuthUser)
 
