@@ -31,3 +31,31 @@ exports.isAuth = (req,res,next)=>{
     }
 }
 
+
+exports.refreshToken = (req,res,next)=>{
+    try{
+        const token = req.cookies.refreshToken;
+        if(!token){
+              return res.redirect('/login')
+        }
+
+       const decodeToken = jwt.verify(token, process.env.REFRESHJWT_SECRECT_KEY) 
+       const authToken = jwt.sign(
+            {userID: decodeToken._id},
+            process.env.JWT_SECRECT_KEY,
+            {expiresIn:'10s'} //1 day
+        )
+               
+        res.cookie('authToken',authToken,{
+            maxAge:10* 1000,
+            httpOnly:false
+        })
+        
+       return  res.json({
+            status:true,
+            message:'Refresh token generated'
+        })
+    }catch(error){
+       return res.clearCookie('authToken').clearCookie('refreshToken').redirect('/login')
+    }
+}

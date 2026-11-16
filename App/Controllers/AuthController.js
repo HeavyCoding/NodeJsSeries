@@ -49,11 +49,22 @@ exports.loginAuthUser = async(req,res)=>{
         const token = jwt.sign(
             {userID: user._id},
             process.env.JWT_SECRECT_KEY,
-            {expiresIn:'15m'} //1 day
+            {expiresIn:'10s'} //1 day
         )
-        console.log(token)
+        
         res.cookie('authToken',token,{
-             maxAge:1000 * 60 *15,
+             maxAge:10* 1000,
+             httpOnly:false
+        })
+
+        const refreshToken = jwt.sign(
+            {userID: user._id},
+            process.env.REFRESHJWT_SECRECT_KEY,
+            {expiresIn:'7d'} //1 day
+        )
+        
+        res.cookie('refreshToken',refreshToken,{
+             maxAge:7 * 24 * 60 * 60 * 1000, //7 days
              httpOnly:false
         })
 
@@ -69,6 +80,7 @@ exports.loginAuthUser = async(req,res)=>{
 
 exports.logout = (req,res)=>{
      res.clearCookie('authToken')
+     res.clearCookie('refreshToken')
      return res.redirect('/login')
     // req.session.destroy((error)=>{
     //     if(error){
