@@ -6,12 +6,28 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="/register" method="post">
+    <!-- <form action="/register" method="post" enctype="multipart/form-data">
         <input type="text" name="name">
         <br><br>
         <input type="email" name="email">
         <br><br>
         <input type="password" name="password">
+        <br><br>
+        <input type="file" name="profile">
+        <br><br>
+        <input type="submit">
+    </form> -->
+
+    <form action="/register" method="post" enctype="multipart/form-data">
+        <input type="text" name="name">
+        <br><br>
+        <input type="email" name="email">
+        <br><br>
+        <input type="password" name="password">
+        <br><br>
+        <input type="file" name="profile">
+        <br><br>
+        <input type="file" name="documents" multiple>
         <br><br>
         <input type="submit">
     </form>

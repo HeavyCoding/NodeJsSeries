@@ -22,6 +22,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.8.0",
     "mongoose": "^9.11.4",
+    "multer": "^2.5.0",
     "url": "^0.11.4"
   }
 }

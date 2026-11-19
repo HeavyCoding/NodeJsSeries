@@ -21,6 +21,10 @@ exports.registerUser = async(req,res)=>{
         // })
        
         req.body.password = await bcrypt.hash(req.body.password,12) 
+        //req.body.profile = req.file ? req.file.filename : null
+       //  req.body.profile = req.files.map(file=>file.filename)       
+        req.body.profile = req.files.profile ? req.files.profile[0].filename : null
+        req.body.documents = req.files.documents ? req.files.documents.map(file=>file.filename) : null
         await employeeModel.create(req.body)
            res.redirect('/')
        }catch(error){

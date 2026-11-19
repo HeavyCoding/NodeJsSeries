@@ -13,6 +13,12 @@ let employeeModel = new mongoose.Schema({
         password:{
             type:String,
             required:true,
+        },
+        profile:{
+            type:String
+        },
+        documents:{
+            type:[String]
         }
     },{
         timestamps:true
