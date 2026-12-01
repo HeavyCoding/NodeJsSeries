@@ -4,14 +4,14 @@ const path = require('path')
 //const session = require('express-session')
 const cookieParser = require('cookie-parser')
 //const MongoStore = require('connect-mongo').default
+const errorHandler = require('./middleware/errorHandler')
 const router =  require('./Routes/routes')
-
 require("dotenv").config();
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({extended:true}))
 app.use(cookieParser())
-// app.use(session({
+   // app.use(session({
 //     name:"authID",
 //     secret:process.env.SECRET_SESSION_KEY,
 //     resave:false,
@@ -28,7 +28,7 @@ app.use(cookieParser())
 // }))
 
 app.use(router);
-
+app.use(errorHandler)
 app.set('view engine','ejs')
 app.set('views',path.resolve('./App/Views'))
 //app.use(express.static('public'))

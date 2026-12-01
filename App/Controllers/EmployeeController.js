@@ -1,22 +1,18 @@
 
 const employeeModel = require('../Models/employee.model')
+const asyncHandler = require('express-async-handler')
 
 
-let employeeFetch = async (req,res)=>{
-   try{
-    const emp= await employeeModel.find()
-      
+let employeeFetch = asyncHandler(async (req,res)=>{
+        const emp= await employeeModel.find()
+        
+        
+       // throw new Error("User not found");
+         
         return res.render('employee',{
             employee:emp
         })
-        
-    }catch(error){
-        res.status(400).json({
-            success:false,
-            message:error.message
-        })
-    }
- }
+ })
 
 let employeeCreate = async (req,res)=>{
    try{
